@@ -31,10 +31,12 @@ fzf-alfred-workflow has search history and more than one search folder. If you n
 
 Press your hotkey, or type `fzf` and a space. Then type part of the path.
 
+![Searching for proj readme](workflow/images/usage.png)
+
 - <kbd>↩</kbd> opens the file.
 - <kbd>⌘</kbd> <kbd>↩</kbd> shows the file in Finder.
 - <kbd>⇧</kbd> <kbd>↩</kbd> copies the path.
-- <kbd>⇧</kbd> alone shows the file in Quick Look.
+- <kbd>⌘</kbd> <kbd>Y</kbd> shows the file in Quick Look.
 
 ## Install
 
@@ -59,6 +61,7 @@ Press your hotkey, or type `fzf` and a space. Then type part of the path.
 
 ## Settings
 
+- **Keyword**: the keyword before the query. The default is `fzf`.
 - **Keys**: the action of each key in Usage: Open, Reveal in Finder, Copy path or Nothing.
 - **Cache (seconds)**: the age at which the file list is rebuilt in the background. The default is 60. Set 0 to turn the cache off: the workflow then reads your folders again on each keystroke. That is slower, but always up to date.
 - **Exclude**: `fd --exclude` globs, one on each line. A leading `/` anchors a pattern to your home folder. The default is `/Library` and `/Applications`.
