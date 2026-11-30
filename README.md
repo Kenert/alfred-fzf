@@ -74,7 +74,3 @@ The time for each keystroke, on a MacBook Pro (M1 Pro, 32 GB, macOS 27) with 17,
 
 - **Cache on (60 s):** 28–33 ms, with or without a query.
 - **Cache off (0):** 73–77 ms with a query. 268 ms with no query, because Spotlight must find the recent files.
-
-## AI disclosure
-
-This workflow was made with help from an AI coding tool (Claude Code).
