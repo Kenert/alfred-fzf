@@ -1,0 +1,20 @@
+# Push a tag such as v1.2.0 to build dist/fzf.alfredworkflow with that version
+# and publish it as a GitHub release.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest # build.sh needs plutil
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./build.sh "${GITHUB_REF_NAME#v}"
+      - run: gh release create "$GITHUB_REF_NAME" dist/fzf.alfredworkflow --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
