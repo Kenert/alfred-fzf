@@ -16,3 +16,5 @@ Configure the Hotkey to search without the keyword.
 The query uses [fzf syntax](https://junegunn.github.io/fzf/search-syntax/): `'exact`, `suffix$`, `!not`, `a | b`, and `/$` for only folders.
 
 The keys, the keyword, the cache and the excluded folders are in the Workflow's Configuration. [More on GitHub](https://github.com/Kenert/alfred-fzf).
+
+This workflow was made with help from an AI coding tool (Claude Code).
