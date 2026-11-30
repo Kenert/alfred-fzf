@@ -1,0 +1,53 @@
+# Checks on each push and pull request. lint is fast (Linux); test needs macOS,
+# because search.sh uses stat -f, iconv UTF-8-MAC and mdfind.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read # checkout only
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: shellcheck
+        run: shellcheck -s sh workflow/search.sh build.sh tests/*.sh
+      - name: actionlint
+        run: pipx run --spec actionlint-py==1.7.12.25 actionlint
+      - name: zizmor
+        run: pipx run zizmor==1.33.1 --persona=regular .github/workflows
+      - name: privacy
+        run: tests/privacy.sh
+
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install fd and fzf
+        run: brew install fd fzf
+      - name: Smoke tests
+        run: tests/smoke.sh
+      - name: Build
+        run: |
+          ./build.sh
+          unzip -q dist/fzf.alfredworkflow -d "$RUNNER_TEMP/pkg"
+          plutil -lint "$RUNNER_TEMP/pkg/info.plist"
+          test -f "$RUNNER_TEMP/pkg/images/usage.png"
+          plutil -extract readme raw "$RUNNER_TEMP/pkg/info.plist" | head -1 | grep -qx '## Usage'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fzf.alfredworkflow
+          path: dist/fzf.alfredworkflow

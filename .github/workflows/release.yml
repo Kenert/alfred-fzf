@@ -6,14 +6,20 @@ on:
   push:
     tags: ["v*"]
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
 
 jobs:
   release:
     runs-on: macos-latest # build.sh needs plutil
+    permissions:
+      contents: write # gh release create
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: ./build.sh "${GITHUB_REF_NAME#v}"
       - run: gh release create "$GITHUB_REF_NAME" dist/fzf.alfredworkflow --title "$GITHUB_REF_NAME" --generate-notes
         env:
