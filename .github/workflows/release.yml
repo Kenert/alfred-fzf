@@ -33,7 +33,7 @@ jobs:
     needs: on-main
     permissions:
       contents: read # checkout only
-    uses: ./.github/workflows/ci.yml
+    uses: ./.github/workflows/ci.yml # zizmor: ignore[self-repository] documented local-workflow form
 
   release:
     needs: [on-main, ci]
