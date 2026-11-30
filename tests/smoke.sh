@@ -57,6 +57,14 @@ check "cache_ttl=0 writes no cache" "no" "$([ -e "$tmp/cache/files" ] && echo ye
 search 'readme' >/dev/null
 check "cache is written by default" "yes" "$([ -e "$tmp/cache/files" ] && echo yes || echo no)"
 
+# Missing tools: a copy of search.sh without the Homebrew PATH line, run with
+# only the system folders, cannot find fd and fzf.
+sed '/^PATH=/d' "$script" >"$tmp/nobrew.sh"
+out=$(env PATH=/usr/bin:/bin HOME="$home" alfred_workflow_cache="$tmp/cache" sh "$tmp/nobrew.sh" readme)
+check "missing tools give one install item" "1 brew install fd fzf jq" "$(echo "$out" | jq -r '"\(.items | length) \(.items[0].arg)"')"
+check "missing tools are named" "true" "$(echo "$out" | jq '.items[0].title | test("fd") and test("fzf")')"
+check "install item copies the command" "copy" "$(echo "$out" | jq -r '.items[0].variables.action')"
+
 ref=$(search 'readme' | cksum)
 for sh in /bin/sh /bin/dash /bin/bash /bin/ksh; do
   [ -x "$sh" ] || continue

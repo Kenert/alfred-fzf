@@ -5,6 +5,19 @@
 # Query: fzf syntax ('exact suffix$ !not a|b; /$ = folders). Empty: recently used first.
 
 PATH=/opt/homebrew/bin:/usr/local/bin:$PATH # Alfred's PATH has no Homebrew
+
+# Dependencies (Homebrew formulae). If one is missing, show one item that
+# copies the install command, instead of an empty list. No jq here: it can be
+# the missing one.
+missing=
+for tool in fd fzf jq; do
+  command -v "$tool" >/dev/null 2>&1 || missing="$missing $tool"
+done
+if [ -n "$missing" ]; then
+  printf '{"items":[{"title":"Install the missing tools:%s","subtitle":"↩ copies the command: brew install fd fzf jq","arg":"brew install fd fzf jq","variables":{"action":"copy"}}]}\n' "$missing"
+  exit 0
+fi
+
 # Setting cache_ttl: seconds before a cached list is rebuilt; 0 = no cache.
 case $cache_ttl in '' | *[!0-9]*) TTL=60 ;; *) TTL=$cache_ttl ;; esac
 cache=$alfred_workflow_cache/files
