@@ -9,7 +9,8 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R workflow/. "$stage"
 rm -f "$stage/prefs.plist" # holds local setting values; Alfred makes it on install
-plutil -replace readme -string "$(cat README.md)" "$stage/info.plist"
+# Alfred shows no images, so the README header image line is left out.
+plutil -replace readme -string "$(grep -v '^<p align="center"><img ' README.md)" "$stage/info.plist"
 if [ $# -gt 0 ]; then
   case $1 in
     [0-9]*.[0-9]*.[0-9]*) plutil -replace version -string "$1" "$stage/info.plist" ;;

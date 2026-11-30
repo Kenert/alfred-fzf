@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/header.png" alt="Alfred + fzf" width="380"></p>
+
 # fzf for Alfred
 
 Fuzzy search for the files in your home folder.
